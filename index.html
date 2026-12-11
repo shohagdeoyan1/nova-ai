@@ -9006,6 +9006,50 @@ Server rules:
     return null;
   }
 
+  /* World-language phrases 2026-12-11 — INTERNAL ONLY, display-te list/Copy nai.
+     8-ta notun Q&A Nova-1 brain-e; chat-e jiggesh korlei direct uttor.
+     "bhasha test koro" bolle prottektar uttor check kore janabe. */
+  var NOVA_BHASHA_QA = [
+    {q:"Bulgarian e hello kivabe bole", lang:["bulgarian"], phrase:["hello"],
+     a:"Bulgarian-e hello bole \"Zdravey\" (\u0417\u0434\u0440\u0430\u0432\u0435\u0439)."},
+    {q:"Croatian e dhonnobad kivabe bole", lang:["croatian"], phrase:["dhonnobad","thank"],
+     a:"Croatian-e dhonnobad bole \"Hvala\"."},
+    {q:"Georgian e hello kivabe bole", lang:["georgian"], phrase:["hello"],
+     a:"Georgian-e hello bole \"Gamarjoba\" (\u10d2\u10d0\u10db\u10d0\u10e0\u10ef\u10dd\u10d1\u10d0)."},
+    {q:"Khmer e dhonnobad kivabe bole", lang:["khmer"], phrase:["dhonnobad","thank"],
+     a:"Khmer-e dhonnobad bole \"Awkun\" (\u17a2\u179a\u1782\u17bb\u178e)."},
+    {q:"Hausa e hello kivabe bole", lang:["hausa"], phrase:["hello"],
+     a:"Hausa-te hello bole \"Sannu\"."},
+    {q:"Maori e hello kivabe bole", lang:["maori","m\u0101ori"], phrase:["hello"],
+     a:"Maori-te hello bole \"Kia ora\"."},
+    {q:"German e goodbye kivabe bole", lang:["german"], phrase:["bye","goodbye","biday"],
+     a:"German-e goodbye bole \"Auf Wiedersehen\"."},
+    {q:"Italian e good night kivabe bole", lang:["italian"], phrase:["good night","shubho ratri"],
+     a:"Italian-e good night bole \"Buona notte\"."}
+  ];
+  function novaBhashaMatch(t){
+    for(var i = 0; i < NOVA_BHASHA_QA.length; i++){
+      var e = NOVA_BHASHA_QA[i];
+      if(has(t, e.lang) && has(t, e.phrase)) return e.a;
+    }
+    return null;
+  }
+  function novaBhashaReply(raw, t){
+    /* normalize-e "bhasha" -> "language", tai duto form-i dhora hoy */
+    if(has(t, ["language test","bhasha test","vasa test","basa test"])
+       || (/\u09ad\u09be\u09b7\u09be/.test(String(raw || "")) && /test|\u099f\u09c7\u09b8\u09cd\u099f/i.test(String(raw || "")))){
+      var lines = [], pass = 0;
+      NOVA_BHASHA_QA.forEach(function(e, i){
+        var out = novaBhashaMatch(" " + normalizeText(e.q) + " ");
+        var ok = out === e.a;
+        if(ok) pass++;
+        lines.push((i + 1) + ". " + e.q + " \u2192 " + (ok ? "\u2713 " : "\u2717 ") + (out || "uttor pawa jayni"));
+      });
+      return "Bhasha test sesh, sir \u2713 " + pass + "/" + NOVA_BHASHA_QA.length + " pass.\n" + lines.join("\n");
+    }
+    return novaBhashaMatch(t);
+  }
+
   function reply(raw, opts){
     var norm = normalizeText(raw);
     var t = " " + norm + " ";
@@ -9031,6 +9075,9 @@ Server rules:
         : en ? "I opened Settings, sir. In the Brain card, paste your key starting with LION- into the Engine API key field and tap the add button. Don't put the key in chat."
         : "Settings khule dilam, sir. Brain card-e Engine API key ghore tomar LION- diye shuru key-ta paste kore Nova AI-te add koro button-e chap dao. Key chat-e dio na.";
     }
+    /* World-language phrases 2026-12-11: 8-ta notun Q&A + "bhasha test koro" */
+    var bhashaReply = novaBhashaReply(raw, t);
+    if(bhashaReply) return bhashaReply;
     /* Daily training 2026-12-11 GK batch: specific proshne direct uttor */
     var dailyGkReply = lionDailyGkReply(raw, t);
     if(dailyGkReply) return dailyGkReply;
