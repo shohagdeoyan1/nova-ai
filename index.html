@@ -789,6 +789,28 @@
   /* boot loader (brain downloads after page open) */
   .novaretry{margin:10px auto 0;display:block;background:var(--amber-bg);color:var(--amber-ink);border:0;border-radius:999px;padding:9px 22px;font-weight:600}
   .composer textarea:disabled,.composer button:disabled{opacity:.55}
+
+  /* ---------- Pack 76 professional polish ---------- */
+  .versionpill{flex-wrap:nowrap;justify-content:center;text-align:center;line-height:1.35;white-space:normal}.versionpill i{flex:none}
+  .stagestatus{max-width:560px}
+  .row{animation:novamsgin .22s ease both}
+  @keyframes novamsgin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .bubble{overflow-wrap:anywhere}
+  .bubble a{text-underline-offset:2px}
+  .syscard h2{display:flex;align-items:center;gap:8px}
+  .btnrow{gap:10px}
+  .amberbtn,.ghostbtn{min-height:44px}
+  .langs{gap:8px}
+  .novaretry{min-height:44px;font-weight:700;box-shadow:var(--shadow)}
+  .novaretry:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .composer .box{transition:border-color .15s ease,box-shadow .15s ease}
+  @media (max-width:760px){
+    .versionpill{font-size:11.5px;max-width:92vw}
+    .syscard{padding:17px 15px}
+    .btnrow .amberbtn,.btnrow .ghostbtn{flex:1 1 128px}
+    .langs{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){.row{animation:none}.composer .box{transition:none}}
 </style>
 </head>
 <body data-view="chat">
@@ -903,7 +925,7 @@
       </div>
       <div class="stagewave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <h1 class="stagename">Nova AI</h1>
-      <p class="versionpill"><i aria-hidden="true"></i>Nova-1 Professional Core · v77</p>
+      <p class="versionpill"><i aria-hidden="true"></i>Nova-1 Professional · 8,533 pairs · database v58</p>
       <p class="privacypill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span id="privacyPillText">Private — memory stays here unless you save a brain file</span></p>
       <p class="stagestatus" id="stageStatus" aria-live="polite">Welcome — how can I help?</p>
       <div class="actionrow" id="actionRow"></div>
@@ -1040,7 +1062,7 @@
   function loadBrain(retry){
     setLoading(true);
     var s=document.createElement("script");
-    s.src="assets/nova-app.js?v=56"+(retry?("&r="+Date.now()):"");
+    s.src="assets/nova-app.js?v=58"+(retry?("&r="+Date.now()):"");
     s.onload=function(){
       done=true; clearTimeout(timer); setLoading(false);
       if(status && /waking up|could not wake/.test(status.textContent))
