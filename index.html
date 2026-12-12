@@ -925,7 +925,7 @@
       </div>
       <div class="stagewave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <h1 class="stagename">Nova AI</h1>
-      <p class="versionpill"><i aria-hidden="true"></i>Nova-1 Professional · 8,533 pairs · database v58</p>
+      <p class="versionpill"><i aria-hidden="true"></i>Nova-1 Professional · 9,377 pairs · database v59</p>
       <p class="privacypill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span id="privacyPillText">Private — memory stays here unless you save a brain file</span></p>
       <p class="stagestatus" id="stageStatus" aria-live="polite">Welcome — how can I help?</p>
       <div class="actionrow" id="actionRow"></div>
@@ -1062,7 +1062,7 @@
   function loadBrain(retry){
     setLoading(true);
     var s=document.createElement("script");
-    s.src="assets/nova-app.js?v=58"+(retry?("&r="+Date.now()):"");
+    s.src="assets/nova-app.js?v=59"+(retry?("&r="+Date.now()):"");
     s.onload=function(){
       done=true; clearTimeout(timer); setLoading(false);
       if(status && /waking up|could not wake/.test(status.textContent))
